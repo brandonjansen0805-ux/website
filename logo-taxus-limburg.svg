@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">Löss &amp; Taxus Logo</title>
+  <desc id="logo-desc">A stylized yew tree rising from Limburg loess layers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f1e2"/>
+      <stop offset="100%" stop-color="#e9ddc5"/>
+    </linearGradient>
+    <linearGradient id="tree" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#315640"/>
+      <stop offset="100%" stop-color="#183025"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d2b07a"/>
+      <stop offset="100%" stop-color="#9e7039"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="40%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="20" y="20" width="200" height="200" rx="56" fill="url(#bg)"/>
+  <circle cx="120" cy="88" r="54" fill="url(#glow)"/>
+
+  <path d="M120 50c-11 16-19 34-25 55-6 21-7 47-2 73h54c5-26 4-52-2-73-6-21-14-39-25-55z" fill="url(#tree)"/>
+  <path d="M120 58c-15 9-29 23-39 41 10 4 20 5 29 4-8 9-16 21-20 35 10 4 23 4 34 0 11 4 24 4 34 0-4-14-12-26-20-35 9 1 19 0 29-4-10-18-24-32-39-41-2 9-8 18-14 24-6-6-12-15-14-24z" fill="#214031"/>
+  <rect x="112" y="142" width="16" height="36" rx="8" fill="#214031"/>
+
+  <circle cx="91" cy="105" r="5" fill="#9d3d3c"/>
+  <circle cx="149" cy="105" r="5" fill="#9d3d3c"/>
+  <circle cx="120" cy="88" r="4" fill="#c15a53"/>
+
+  <path d="M56 162c20 11 41 16 64 16s44-5 64-16" fill="none" stroke="url(#soil)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M68 181c14 8 31 12 52 12s38-4 52-12" fill="none" stroke="#b58a54" stroke-width="8" stroke-linecap="round"/>
+  <path d="M94 180c6 9 16 15 26 19 10-4 20-10 26-19" fill="none" stroke="#8f6333" stroke-width="6" stroke-linecap="round"/>
+</svg>
