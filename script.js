@@ -138,6 +138,14 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function resolveAssetUrl(path) {
+  try {
+    return new URL(encodeURI(path), document.baseURI).href;
+  } catch {
+    return path;
+  }
+}
+
 function syncHeaderOffset() {
   if (!elements.header) {
     return;
@@ -150,6 +158,15 @@ function syncHeaderOffset() {
 function updateLocalizedLinks() {
   document.querySelectorAll("[data-localized-href]").forEach((element) => {
     element.setAttribute("href", localizedHref(element.dataset.localizedHref));
+  });
+}
+
+function hydrateStaticAssets() {
+  document.querySelectorAll("[data-asset-src]").forEach((element) => {
+    const assetPath = element.dataset.assetSrc;
+    if (assetPath) {
+      element.setAttribute("src", resolveAssetUrl(assetPath));
+    }
   });
 }
 
@@ -338,7 +355,7 @@ function renderGallery(target, items) {
   target.innerHTML = items
     .map((item) => `
       <article class="gallery-card gallery-card-${item.size} reveal is-visible">
-        <img src="${item.src}" alt="${item.alt}">
+        <img src="${resolveAssetUrl(item.src)}" alt="${item.alt}">
         <div class="gallery-copy">
           <h3>${item.title}</h3>
           <p>${item.text}</p>
@@ -738,5 +755,6 @@ function setupEvents() {
 setupEvents();
 setupRevealObserver();
 syncHeaderOffset();
+hydrateStaticAssets();
 setTheme(getPreferredTheme(), false);
 setLanguage(getPreferredLanguage(), false);
