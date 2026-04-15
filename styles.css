@@ -385,6 +385,11 @@ h1 {
   max-width: 12ch;
 }
 
+body[data-page="home"][data-lang="de"] .hero-copy h1 {
+  font-size: clamp(2.35rem, 5vw, 4.35rem);
+  max-width: 13ch;
+}
+
 h2 {
   font-size: clamp(2rem, 4.2vw, 3.4rem);
   max-width: 14ch;
